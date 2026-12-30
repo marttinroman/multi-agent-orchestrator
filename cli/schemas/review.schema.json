@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "review.schema.json",
+  "title": "Orq Cross-Review Verdict",
+  "type": "object",
+  "required": ["verdict", "reviewer_type", "summary", "findings"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["APPROVE", "CHANGES_REQUESTED"] },
+    "reviewer_type": { "type": "string", "enum": ["code", "security", "design", "compliance"] },
+    "summary": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "file", "message", "suggestion"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+          "file": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "message": { "type": "string" },
+          "suggestion": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "queue.schema.json",
+  "title": "Orq Queue DAG",
+  "type": "object",
+  "required": ["version", "milestone", "updated_at", "packages", "auto_decisions"],
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "milestone": { "type": "string" },
+    "updated_at": { "type": "string" },
+    "packages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "status", "tier", "depends_on", "owns_paths", "attempts"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "title": { "type": "string" },
+          "description": { "type": "string" },
+          "change_id": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "in_progress", "in_review", "in_train", "interrupted", "blocked", "done"]
+          },
+          "tier": { "type": "string", "enum": ["fast", "standard", "critical"] },
+          "role": { "type": "string" },
+          "depends_on": { "type": "array", "items": { "type": "string" } },
+          "owns_paths": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "attempts": { "type": "integer", "minimum": 0 },
+          "max_attempts": { "type": "integer", "minimum": 1 },
+          "author_provider": { "type": "string" },
+          "last_reviewed_sha": { "type": "string" },
+          "resume_at": { "type": "string", "enum": ["implement", "review", "ship"] },
+          "retry_after": { "type": "string" },
+          "last_error": { "type": "string" },
+          "commit_sha": { "type": "string" },
+          "branch": { "type": "string" }
+        }
+      }
+    },
+    "auto_decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ts", "level", "package_id", "action", "reason"],
+        "properties": {
+          "ts": { "type": "string" },
+          "level": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "package_id": { "type": "string" },
+          "action": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+cli/node_modules/
+cli/dist/
+*.tmp
+*.log
+.DS_Store
+.env
+.env.*

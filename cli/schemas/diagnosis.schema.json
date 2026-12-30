@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "diagnosis.schema.json",
+  "title": "Orq Level 4 Diagnosis Proposal",
+  "type": "object",
+  "required": ["action", "reason"],
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": ["reintentar", "dividir", "ampliar_alcance", "aceptar", "escalar"]
+    },
+    "reason": { "type": "string" },
+    "guidance": { "type": "string" },
+    "extra_paths": { "type": "array", "items": { "type": "string" } },
+    "escalation_category": {
+      "type": "string",
+      "enum": ["gasto", "cuenta_externa", "borrado_irreversible", "diseno", "licencia"]
+    },
+    "subpackages": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "owns_paths", "depends_on"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "owns_paths": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "depends_on": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

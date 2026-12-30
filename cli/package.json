@@ -1,0 +1,19 @@
+{
+  "name": "orq-cli",
+  "version": "0.1.0",
+  "description": "Deterministic 0-token control plane CLI combining OpenSpec, LLM Wiki, ICM, and QMD.",
+  "type": "module",
+  "bin": {
+    "orq": "./src/orq.ts"
+  },
+  "scripts": {
+    "start": "bun run src/orq.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "bun build --compile src/orq.ts --outfile dist/orq"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.3.5",
+    "typescript": "^5.9.3"
+  }
+}
